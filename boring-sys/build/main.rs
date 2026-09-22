@@ -649,6 +649,9 @@ fn generate_bindings(config: &Config) {
             .or_else(|_| check_include_path(src_path.join("src").join("include")))
             .expect("can't find usable include path")
     });
+    // Expose the header directory to dependents (`DEP_BORINGSSL_INCLUDE`) so C code
+    // linked against this BoringSSL can compile against the same headers.
+    println!("cargo:include={}", include_path.display());
 
     let target_rust_version =
         bindgen::RustTarget::stable(77, 0).expect("bindgen does not recognize target rust version");
